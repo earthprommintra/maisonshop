@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --cream: #F8F4EE;
+    --bone: #EDE8DF;
+    --gold: #C9A96E;
+    --charcoal: #1C1C1C;
+    --warm-gray: #8A8680;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-cream text-charcoal;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    @apply bg-bone;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-gold rounded-full;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2
+           bg-charcoal text-cream
+           px-8 py-3
+           text-xs tracking-widest uppercase font-sans font-light
+           transition-all duration-300
+           hover:bg-gold hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-outline {
+    @apply inline-flex items-center justify-center gap-2
+           border border-charcoal text-charcoal
+           px-8 py-3
+           text-xs tracking-widest uppercase font-sans font-light
+           transition-all duration-300
+           hover:border-gold hover:text-gold hover:-translate-y-0.5
+           active:translate-y-0;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2
+           text-charcoal
+           px-4 py-2
+           text-xs tracking-widest uppercase font-sans font-light
+           transition-all duration-300
+           hover:text-gold;
+  }
+
+  .section-tag {
+    @apply text-[0.65rem] tracking-[0.3em] uppercase text-gold font-light;
+  }
+
+  .section-title {
+    @apply font-display text-4xl md:text-5xl font-light leading-tight;
+  }
+
+  .card-hover {
+    @apply transition-all duration-500 hover:-translate-y-1 hover:shadow-lg;
+  }
+
+  .badge {
+    @apply text-[0.55rem] tracking-widest uppercase px-2 py-0.5 font-light;
+  }
+
+  .badge-new {
+    @apply badge bg-charcoal text-cream;
+  }
+
+  .badge-sale {
+    @apply badge bg-gold text-white;
+  }
+
+  .badge-bestseller {
+    @apply badge border border-charcoal text-charcoal;
+  }
+
+  .input-base {
+    @apply w-full border border-bone bg-white px-4 py-3 text-sm font-light
+           placeholder:text-warm-gray
+           focus:outline-none focus:border-gold
+           transition-colors duration-200;
+  }
+
+  .divider {
+    @apply w-12 h-px bg-gold my-4;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .animate-delay-100 { animation-delay: 100ms; }
+  .animate-delay-200 { animation-delay: 200ms; }
+  .animate-delay-300 { animation-delay: 300ms; }
+  .animate-delay-400 { animation-delay: 400ms; }
+  .animate-delay-500 { animation-delay: 500ms; }
+}
